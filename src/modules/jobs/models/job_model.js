@@ -10,7 +10,8 @@ const jobErrorSchema = new mongoose.Schema({
 {_id: false}
 );
 
-const jobSchema = new mongoose.Schema({
+const jobSchema = new mongoose.Schema(
+    {
 
     // Identifies which handler should execute the job
     name: {type: String, required: true, trim: true, maxLength: 120, match: /^[a-z0-9]+(?:-[a-z0-9]+)*$/},
@@ -54,7 +55,7 @@ const jobSchema = new mongoose.Schema({
     lastError: {type: jobErrorSchema, default: null},
 },
 {
-    timestampts: true,
+    timestamps: true,
     strict: "throw",
     collection: "jobs"
 }
@@ -77,7 +78,7 @@ jobSchema.index({
 // Inspect dead-letter jobs.
 jobSchema.index({
   status: 1,
-  deadLetteredAt: -1,
+  deadLetterAt: -1,
 });
 
 // Create or reuse the Job model.
